@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Permite archivos en la raíz de cacheDir (donde estás creando el temp file) -->
+    <cache-path name="cache_root" path="."/>
+    <!-- (opcional) también permite cache externo -->
+    <external-cache-path name="ext_cache_root" path="."/>
+</paths>

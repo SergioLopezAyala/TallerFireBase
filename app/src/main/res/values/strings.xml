@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">TallerFireBase</string>
+    <string name="google_maps_key">AIzaSyCRb6t8rDpa5tJFFClf0PUpCmHZW5Khvnk</string>
+    <string name="cerrar_sesion">Cerrar sesión</string>
+    <string name="perfil">Perfil</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="iniciar_sesion">Iniciar sesión</string>
+    <string name="registrarse">Registrarse</string>
+    <string name="nombre">Nombre</string>
+    <string name="telefono">Teléfono</string>
+    <string name="crear_cuenta">Crear cuenta</string>
+    <string name="abrir_mapa">Abrir Mapa</string>
+    <string name="foto">Foto</string>
+    <string name="cambiar_foto">Cambiar foto (cámara)</string>
+    <string name="guardar_cambios">Guardar cambios (nombre/teléfono)</string>
+    <string name="nueva_contrasena">Nueva contraseña</string>
+    <string name="cambiar_contrasena">Cambiar contraseña</string>
+    <string name="compartir_ubicacion">Compartir ubicación</string>
+</resources>

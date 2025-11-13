@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "360276611720",
+    "project_id": "taller-firebase-c5209",
+    "storage_bucket": "taller-firebase-c5209.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:360276611720:android:b662234cdac8e09728453d",
+        "android_client_info": {
+          "package_name": "com.example.tallerfirebase"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAa2oDExtHXwhj1sD8nUdH8bzQOodHXQQY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
