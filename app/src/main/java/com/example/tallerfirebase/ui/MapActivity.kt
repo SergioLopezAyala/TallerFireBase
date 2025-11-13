@@ -82,7 +82,7 @@ class MapActivity : AppCompatActivity() {
             }
 
             mapFragment.getMapAsync { g ->
-                Log.d("MapActivity", "✅ Map is ready!")
+                Log.d("MapActivity", "Map is ready!")
                 map = g
                 g.uiSettings.isZoomControlsEnabled = true
                 g.uiSettings.isMyLocationButtonEnabled = true
@@ -90,7 +90,7 @@ class MapActivity : AppCompatActivity() {
             }
 
             b.switchOnline.setOnCheckedChangeListener { _, isChecked ->
-                Log.d("MapActivity", "🔄 Switch changed to: $isChecked")
+                Log.d("MapActivity", "Switch changed to: $isChecked")
                 if (isChecked) {
                     if (map == null) {
                         Toast.makeText(
@@ -111,11 +111,11 @@ class MapActivity : AppCompatActivity() {
                 .setMinUpdateIntervalMillis(2000L)
                 .build()
 
-            // Suscribirse inmediatamente a usuarios
             subscribeOnlineUsers()
 
         } catch (e: Exception) {
-            Log.e("MapActivity", "❌ Error in onCreate", e)
+            Log.e("MapActivity", "Error in onCreate", e)
+            Log.e("MapActivity", "Error in onCreate", e)
             Toast.makeText(this, "Error: ${e.message}", Toast.LENGTH_LONG).show()
         }
     }
@@ -170,10 +170,10 @@ class MapActivity : AppCompatActivity() {
         if (hasLocationPermission()) {
             try {
                 currentMap.isMyLocationEnabled = true
-                Log.d("MapActivity", "✅ My location layer enabled")
+                Log.d("MapActivity", "My location layer enabled")
             } catch (se: SecurityException) {
                 currentMap.isMyLocationEnabled = false
-                Log.e("MapActivity", "❌ SecurityException enabling location", se)
+                Log.e("MapActivity", "SecurityException enabling location", se)
             }
         } else {
             requestLocationPermission()
@@ -181,7 +181,7 @@ class MapActivity : AppCompatActivity() {
     }
 
     private fun startSharing() {
-        Log.d("MapActivity", "🟢 startSharing() called")
+        Log.d("MapActivity", "startSharing() called")
         val uid = auth.currentUser?.uid
         val currentMap = map
 
@@ -222,7 +222,7 @@ class MapActivity : AppCompatActivity() {
                 myPath.add(p)
                 myPolyline?.points = myPath
 
-                Log.d("MapActivity", "📍 Mi posición: $p")
+                Log.d("MapActivity", "Mi posición: $p")
 
                 lifecycleScope.launch {
                     val bmp = withContext(Dispatchers.IO) {
@@ -255,7 +255,7 @@ class MapActivity : AppCompatActivity() {
         try {
             fused.requestLocationUpdates(locReq, locCb as LocationCallback, mainLooper)
             Toast.makeText(this, "Compartiendo ubicación", Toast.LENGTH_SHORT).show()
-            Log.d("MapActivity", "✅ Location updates started")
+            Log.d("MapActivity", "Location updates started")
         } catch (se: SecurityException) {
             Toast.makeText(this, "Permiso denegado", Toast.LENGTH_LONG).show()
             setOnline(false)
@@ -264,7 +264,7 @@ class MapActivity : AppCompatActivity() {
     }
 
     private fun stopSharing() {
-        Log.d("MapActivity", "🔴 stopSharing() called")
+        Log.d("MapActivity", "stopSharing() called")
         try {
             locCb?.let {
                 fused.removeLocationUpdates(it)
@@ -289,13 +289,13 @@ class MapActivity : AppCompatActivity() {
 
     private fun setOnline(v: Boolean) {
         val uid = auth.currentUser?.uid ?: return
-        Log.d("MapActivity", "⚡ Setting online=$v for uid=$uid")
+        Log.d("MapActivity", "Setting online=$v for uid=$uid")
         db.child("users").child(uid).child("online").setValue(v)
             .addOnSuccessListener {
-                Log.d("MapActivity", "✅ Online status updated successfully")
+                Log.d("MapActivity", "Online status updated successfully")
             }
             .addOnFailureListener { e ->
-                Log.e("MapActivity", "❌ Error updating online status", e)
+                Log.e("MapActivity", "Error updating online status", e)
             }
 
         if (!v) {
@@ -303,35 +303,34 @@ class MapActivity : AppCompatActivity() {
         }
     }
 
-    // ====== OTROS USUARIOS ======
     private fun subscribeOnlineUsers() {
         val me = auth.currentUser?.uid
-        Log.d("MapActivity", "👥 Suscribiendo a usuarios. Mi UID: $me")
+        Log.d("MapActivity", "Suscribiendo a usuarios. Mi UID: $me")
 
         usersListener = object : ChildEventListener {
             override fun onChildAdded(snapshot: DataSnapshot, previousChildName: String?) {
                 val user = snapshot.getValue(User::class.java)
                 Log.d(
                     "MapActivity",
-                    "👤 onChildAdded: ${snapshot.key} -> ${user?.name}, online=${user?.online}"
+                    "onChildAdded: ${snapshot.key} -> ${user?.name}, online=${user?.online}"
                 )
 
                 if (user == null) {
-                    Log.w("MapActivity", "⚠️ Usuario nulo en onChildAdded")
+                    Log.w("MapActivity", "Usuario nulo en onChildAdded")
                     return
                 }
 
                 if (user.uid == me) {
-                    Log.d("MapActivity", "⏭️ Skipping myself")
+                    Log.d("MapActivity", "Skipping myself")
                     return
                 }
 
                 if (!user.online) {
-                    Log.d("MapActivity", "⏭️ Usuario ${user.name} no está online")
+                    Log.d("MapActivity", "Usuario ${user.name} no está online")
                     return
                 }
 
-                Log.d("MapActivity", "✅ Usuario VÁLIDO conectado: ${user.name} (${user.uid})")
+                Log.d("MapActivity", "Usuario VÁLIDO conectado: ${user.name} (${user.uid})")
                 addOrUpdateUserMarker(user)
                 attachTrackListener(user.uid)
                 listenToUserPosition(user.uid)
@@ -341,7 +340,7 @@ class MapActivity : AppCompatActivity() {
                 val user = snapshot.getValue(User::class.java)
                 Log.d(
                     "MapActivity",
-                    "🔄 onChildChanged: ${snapshot.key} -> ${user?.name}, online=${user?.online}"
+                    "onChildChanged: ${snapshot.key} -> ${user?.name}, online=${user?.online}"
                 )
 
                 if (user == null || user.uid == me) return
@@ -355,14 +354,14 @@ class MapActivity : AppCompatActivity() {
                         listenToUserPosition(user.uid)
                     }
                 } else {
-                    Log.d("MapActivity", "❌ Usuario ${user.name} se desconectó")
+                    Log.d("MapActivity", "Usuario ${user.name} se desconectó")
                     removeUser(user.uid)
                 }
             }
 
             override fun onChildRemoved(snapshot: DataSnapshot) {
                 val user = snapshot.getValue(User::class.java)
-                Log.d("MapActivity", "🗑️ onChildRemoved: ${user?.name}")
+                Log.d("MapActivity", "onChildRemoved: ${user?.name}")
                 if (user != null) {
                     removeUser(user.uid)
                 }
@@ -371,46 +370,46 @@ class MapActivity : AppCompatActivity() {
             override fun onChildMoved(snapshot: DataSnapshot, previousChildName: String?) {}
 
             override fun onCancelled(error: DatabaseError) {
-                Log.e("MapActivity", "❌ Error en subscribeOnlineUsers", error.toException())
+                Log.e("MapActivity", "Error en subscribeOnlineUsers", error.toException())
                 Toast.makeText(this@MapActivity, "Error de conexión", Toast.LENGTH_SHORT).show()
             }
         }
 
         db.child("users").addChildEventListener(usersListener as ChildEventListener)
-        Log.d("MapActivity", "✅ Listener de usuarios agregado")
+        Log.d("MapActivity", "Listener de usuarios agregado")
     }
 
     private fun listenToUserPosition(uid: String) {
         if (userListeners.containsKey(uid)) {
-            Log.d("MapActivity", "⏭️ Ya escuchando posición de $uid")
+            Log.d("MapActivity", "Ya escuchando posición de $uid")
             return
         }
 
-        Log.d("MapActivity", "👂 Escuchando posición de $uid")
+        Log.d("MapActivity", "Escuchando posición de $uid")
 
         val listener = object : ValueEventListener {
             override fun onDataChange(snapshot: DataSnapshot) {
                 val user = snapshot.getValue(User::class.java)
                 if (user == null) {
-                    Log.w("MapActivity", "⚠️ Usuario nulo en listenToUserPosition para $uid")
+                    Log.w("MapActivity", "Usuario nulo en listenToUserPosition para $uid")
                     return
                 }
 
                 if (!user.online) {
-                    Log.d("MapActivity", "❌ Usuario $uid ya no está online")
+                    Log.d("MapActivity", "Usuario $uid ya no está online")
                     removeUser(uid)
                     return
                 }
 
                 Log.d(
                     "MapActivity",
-                    "📍 Posición actualizada: ${user.name} -> (${user.lat}, ${user.lng})"
+                    "Posición actualizada: ${user.name} -> (${user.lat}, ${user.lng})"
                 )
                 addOrUpdateUserMarker(user)
             }
 
             override fun onCancelled(error: DatabaseError) {
-                Log.e("MapActivity", "❌ Error escuchando posición de $uid", error.toException())
+                Log.e("MapActivity", "Error escuchando posición de $uid", error.toException())
             }
         }
 
@@ -419,7 +418,7 @@ class MapActivity : AppCompatActivity() {
     }
 
     private fun removeUser(uid: String) {
-        Log.d("MapActivity", "🗑️ Removiendo usuario: $uid")
+        Log.d("MapActivity", "Removiendo usuario: $uid")
 
         otherMarkers.remove(uid)?.remove()
         otherPolylines.remove(uid)?.remove()
@@ -436,12 +435,12 @@ class MapActivity : AppCompatActivity() {
     private fun addOrUpdateUserMarker(u: User) {
         val currentMap = map
         if (currentMap == null) {
-            Log.w("MapActivity", "⚠️ Mapa no listo para agregar marcador de ${u.name}")
+            Log.w("MapActivity", "Mapa no listo para agregar marcador de ${u.name}")
             return
         }
 
         val pos = LatLng(u.lat, u.lng)
-        Log.d("MapActivity", "📍 addOrUpdateUserMarker: ${u.name} en $pos")
+        Log.d("MapActivity", "addOrUpdateUserMarker: ${u.name} en $pos")
 
         lifecycleScope.launch {
             try {
@@ -459,7 +458,7 @@ class MapActivity : AppCompatActivity() {
                     )
                     if (m != null) {
                         otherMarkers[u.uid] = m
-                        Log.d("MapActivity", "✅ Marcador CREADO para: ${u.name}")
+                        Log.d("MapActivity", "Marcador CREADO para: ${u.name}")
                         Toast.makeText(
                             this@MapActivity,
                             "Usuario conectado: ${u.name}",
@@ -470,10 +469,10 @@ class MapActivity : AppCompatActivity() {
                     existing.setIcon(BitmapDescriptorFactory.fromBitmap(bmp))
                     existing.position = pos
                     existing.title = u.name
-                    Log.d("MapActivity", "🔄 Marcador ACTUALIZADO para: ${u.name}")
+                    Log.d("MapActivity", "Marcador ACTUALIZADO para: ${u.name}")
                 }
             } catch (e: Exception) {
-                Log.e("MapActivity", "❌ Error cargando marcador para ${u.name}", e)
+                Log.e("MapActivity", "Error cargando marcador para ${u.name}", e)
             }
         }
     }
@@ -481,20 +480,19 @@ class MapActivity : AppCompatActivity() {
     private fun attachTrackListener(uid: String) {
         val currentMap = map ?: return
         if (tracksListeners.containsKey(uid)) {
-            Log.d("MapActivity", "⏭Ya escuchando trayectoria de $uid")
+            Log.d("MapActivity", "Ya escuchando trayectoria de $uid")
             return
         }
 
         Log.d("MapActivity", "Agregando listener de trayectoria para: $uid")
 
-        // Crear polyline para este usuario con color diferente
         val colors = listOf(
-            0xFFFF5722.toInt(), // Naranja
-            0xFF4CAF50.toInt(), // Verde
-            0xFFFFEB3B.toInt(), // Amarillo
-            0xFF9C27B0.toInt(), // Púrpura
-            0xFF00BCD4.toInt(), // Cyan
-            0xFFFF9800.toInt()  // Naranja oscuro
+            0xFFFF5722.toInt(),
+            0xFF4CAF50.toInt(),
+            0xFFFFEB3B.toInt(),
+            0xFF9C27B0.toInt(),
+            0xFF00BCD4.toInt(),
+            0xFFFF9800.toInt()
         )
         val colorIndex = (uid.hashCode() % colors.size).let { if (it < 0) it + colors.size else it }
 
@@ -512,23 +510,21 @@ class MapActivity : AppCompatActivity() {
                 s.getValue(TrackPoint::class.java)?.let { tp ->
                     val point = LatLng(tp.lat, tp.lng)
                     points.add(point)
-                    poly.points = ArrayList(points) // Crear nueva lista para forzar actualización
-                    Log.d("MapActivity", "➕ Punto agregado a trayectoria de $uid: $point (Total: ${points.size})")
+                    poly.points = ArrayList(points)
+                    Log.d("MapActivity", "Punto agregado a trayectoria de $uid: $point (Total: ${points.size})")
                 }
             }
 
             override fun onChildChanged(s: DataSnapshot, prev: String?) {
-                // Por si acaso se actualiza un punto
                 s.getValue(TrackPoint::class.java)?.let { tp ->
-                    Log.d("MapActivity", "🔄 Punto modificado en trayectoria de $uid")
+                    Log.d("MapActivity", "Punto modificado en trayectoria de $uid")
                 }
             }
 
             override fun onChildRemoved(s: DataSnapshot) {
-                // Si se borra la trayectoria completa
                 points.clear()
                 poly.points = emptyList()
-                Log.d("MapActivity", "🧹 Trayectoria limpiada para $uid")
+                Log.d("MapActivity", "Trayectoria limpiada para $uid")
             }
 
             override fun onChildMoved(s: DataSnapshot, prev: String?) {}
@@ -558,7 +554,7 @@ class MapActivity : AppCompatActivity() {
 
     override fun onDestroy() {
         super.onDestroy()
-        Log.d("MapActivity", "🛑 onDestroy - Limpiando listeners")
+        Log.d("MapActivity", "onDestroy - Limpiando listeners")
         stopSharing()
 
         usersListener?.let { db.child("users").removeEventListener(it) }
@@ -571,6 +567,6 @@ class MapActivity : AppCompatActivity() {
             db.child("users").child(uid).removeEventListener(l)
         }
 
-        Log.d("MapActivity", "✅ Todos los listeners removidos")
+        Log.d("MapActivity", "Todos los listeners removidos")
     }
 }

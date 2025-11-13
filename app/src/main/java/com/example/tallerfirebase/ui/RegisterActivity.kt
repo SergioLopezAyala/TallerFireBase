@@ -1,4 +1,3 @@
-// app/src/main/java/com/example/tallerfirebase/ui/RegisterActivity.kt
 package com.example.tallerfirebase.ui
 
 import android.content.Intent
@@ -6,7 +5,7 @@ import android.os.Bundle
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.example.tallerfirebase.databinding.ActivityRegisterBinding
-import com.example.tallerfirebase.modelo.User // ajusta el paquete del modelo si es distinto
+import com.example.tallerfirebase.modelo.User
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.FirebaseDatabase
 

@@ -17,20 +17,19 @@ suspend fun loadCircularMarker(context: Context, url: String): Bitmap {
             .load(url.ifBlank { "https://via.placeholder.com/150" })
             .diskCacheStrategy(DiskCacheStrategy.ALL)
             .circleCrop()
-            .submit(150, 150) // ← Cambiar de 100 a 150 para marcadores más grandes
+            .submit(150, 150)
             .get()
 
         getCircularBitmap(bitmap)
     } catch (e: Exception) {
-        createDefaultMarker(150, 150) // ← También aquí
+        createDefaultMarker(150, 150)
     }
 }
 private fun getCircularBitmap(bitmap: Bitmap): Bitmap {
-    val size = 120 // Tamaño total con borde
+    val size = 120
     val output = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
     val canvas = Canvas(output)
 
-    // Dibujar borde blanco
     val borderPaint = Paint().apply {
         isAntiAlias = true
         color = 0xFFFFFFFF.toInt()
@@ -38,11 +37,10 @@ private fun getCircularBitmap(bitmap: Bitmap): Bitmap {
     }
     canvas.drawCircle(size / 2f, size / 2f, size / 2f, borderPaint)
 
-    // Dibujar imagen circular más pequeña
     val imagePaint = Paint().apply {
         isAntiAlias = true
     }
-    val imageSize = size - 10 // Espacio para el borde
+    val imageSize = size - 10
     val scaledBitmap = Bitmap.createScaledBitmap(bitmap, imageSize, imageSize, true)
 
     canvas.drawCircle(size / 2f, size / 2f, imageSize / 2f, imagePaint)
@@ -70,7 +68,6 @@ private fun getCircularBitmapWithOnlineIndicator(bitmap: Bitmap, isOnline: Boole
     val output = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
     val canvas = Canvas(output)
 
-    // Dibujar imagen circular
     val imagePaint = Paint().apply { isAntiAlias = true }
     canvas.drawCircle(size / 2f, size / 2f, size / 2f, imagePaint)
     imagePaint.xfermode = PorterDuffXfermode(PorterDuff.Mode.SRC_IN)
@@ -78,11 +75,10 @@ private fun getCircularBitmapWithOnlineIndicator(bitmap: Bitmap, isOnline: Boole
     val scaledBitmap = Bitmap.createScaledBitmap(bitmap, size, size, true)
     canvas.drawBitmap(scaledBitmap, 0f, 0f, imagePaint)
 
-    // Agregar punto verde de "online" en la esquina
     if (isOnline) {
         val indicatorPaint = Paint().apply {
             isAntiAlias = true
-            color = 0xFF4CAF50.toInt() // Verde
+            color = 0xFF4CAF50.toInt()
             style = Paint.Style.FILL
         }
         val indicatorRadius = size * 0.15f
@@ -93,7 +89,6 @@ private fun getCircularBitmapWithOnlineIndicator(bitmap: Bitmap, isOnline: Boole
             indicatorPaint
         )
 
-        // Borde blanco del indicador
         indicatorPaint.color = 0xFFFFFFFF.toInt()
         indicatorPaint.style = Paint.Style.STROKE
         indicatorPaint.strokeWidth = 3f

@@ -10,10 +10,8 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // Initialize Firebase
         FirebaseApp.initializeApp(this)
 
-        // Go directly to LoginActivity
         startActivity(Intent(this, LoginActivity::class.java))
         finish()
     }

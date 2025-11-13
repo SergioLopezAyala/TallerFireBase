@@ -1,4 +1,3 @@
-// app/src/main/java/com/example/tallerfirebase/ui/ProfileActivity.kt
 package com.example.tallerfirebase.ui
 
 import android.Manifest
@@ -26,16 +25,14 @@ class ProfileActivity : AppCompatActivity() {
 
     private var photoUri: Uri? = null
 
-    // Pide permiso y, si lo otorgan, abre la cámara
     private val cameraPerm = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         if (granted) openCamera() else Toast.makeText(this, "Permiso de cámara denegado", Toast.LENGTH_SHORT).show()
     }
 
-    // Lanza la cámara con un Uri NO nulo
     private val takePicture = registerForActivityResult(ActivityResultContracts.TakePicture()) { ok ->
         if (ok && photoUri != null) {
-            b.ivPhoto.setImageURI(photoUri) // setImageURI admite Uri?
-            uploadPhoto(photoUri!!)         // aquí ya no será null
+            b.ivPhoto.setImageURI(photoUri)
+            uploadPhoto(photoUri!!)
         } else {
             Toast.makeText(this, "No se capturó foto", Toast.LENGTH_SHORT).show()
         }
@@ -68,7 +65,6 @@ class ProfileActivity : AppCompatActivity() {
         }
 
         b.btnTakePhoto.setOnClickListener {
-            // Si ya tenemos permiso, abrimos cámara; si no, lo pedimos
             if (hasCameraPermission()) openCamera() else cameraPerm.launch(Manifest.permission.CAMERA)
         }
 
@@ -85,12 +81,11 @@ class ProfileActivity : AppCompatActivity() {
     private fun hasCameraPermission(): Boolean =
         ActivityCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED
 
-    // Crea el archivo + Uri NO nula y lanza la cámara
     private fun openCamera() {
         val f = File.createTempFile("profile_", ".jpg", cacheDir)
         val uri = FileProvider.getUriForFile(this, "${packageName}.fileprovider", f)
         photoUri = uri
-        takePicture.launch(uri) // ← aquí ya es Uri (no nullable)
+        takePicture.launch(uri)
     }
 
     private fun uploadPhoto(uri: Uri) {
